@@ -19,3 +19,9 @@ assert "\n" not in TEXT.strip(), "entry must be a single line"
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as f:
     f.write(TEXT)
+
+# Read back and verify: a silent short write must fail loudly here,
+# not ship a truncated entry to the judge.
+with open("/output/entry.txt", "r", encoding="utf-8") as f:
+    written = f.read()
+assert written == TEXT, f"entry.txt mismatch: wrote {len(TEXT)} chars, read back {len(written)}"
